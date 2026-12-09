@@ -1,0 +1,12 @@
+{
+  "name": "triagem-motor",
+  "version": "0.1.0",
+  "description": "Motor de classificação da Matriz de Decisão v1 do projeto Meu Coração é Tecnológico. Roda no navegador, sem servidor e sem armazenamento.",
+  "type": "module",
+  "main": "src/matriz.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
