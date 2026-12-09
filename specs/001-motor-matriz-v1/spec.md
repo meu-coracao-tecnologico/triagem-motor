@@ -30,7 +30,7 @@ Como equipe, chamo `classificar(respostas)` e recebo nível, critérios, fatores
 | CT15 | vermelho com campo faltando | vermelho | Regra 3.5.5 |
 | CT16 | nenhum sintoma + hipertensão e diabetes "sim" | verde, `fatoresDeRisco` com os dois | Seção 3.6 |
 | CT17 | todas as respostas "não sei" onde houver essa opção | amarelo | Seção 3.6 |
-| CT18 | desmaio, falta de ar ou suor frio "sim" sem dor no peito | verde no código atual (ver A1 da análise) | Tabela 3.4 não prevê |
+| CT18 | desmaio, falta de ar ou suor frio "sim" sem dor no peito | amarelo | Linha Verde da tabela 3.4 (decisão da equipe, A1) |
 
 ## Requisitos
 
@@ -42,7 +42,7 @@ Como equipe, chamo `classificar(respostas)` e recebo nível, critérios, fatores
 
 ## Critérios de sucesso
 
-- **SC-001**: 100% dos casos CT01 a CT17 passando em `npm test`. (Escopo 3.4)
+- **SC-001**: 100% dos casos CT01 a CT18 passando em `npm test`. (Escopo 3.4)
 - **SC-002**: Teste prova que o motor não usa storage, rede nem `console` com respostas. (Issue #6)
 
 ## Clarificações
@@ -52,7 +52,7 @@ Como equipe, chamo `classificar(respostas)` e recebo nível, critérios, fatores
 - P: O front do plano B mostra o resultado do motor ao participante? → R: Não. Enquanto `MATRIZ_VALIDADA` for `false`, o participante vê cenários manuais (Fase 2, 1.4).
 - P: Dor intensa ou por 15 minutos ou mais sem dor atual? → R: Vermelho, leitura literal da tabela 3.4.
 - P: "Combinação de sinais importantes"? → R: Não aplicada (seção 3.6).
-- P: Sintoma isolado sem dor no peito? → R: Não definido na Fase 2; ver A1 em `analise.md`.
+- P: Sintoma isolado sem dor no peito? → R: Amarelo, porque a linha Verde exige ausência dos demais sintomas (decisão da equipe, 09/12/2026).
 
 ## Fora do escopo
 
