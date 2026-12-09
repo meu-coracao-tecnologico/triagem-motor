@@ -9,7 +9,9 @@ Motor da Matriz de Decisão v1 em JavaScript puro, versão original (plano B). S
 ```bash
 node --test                          # todos (npm test)
 node --test --test-name-pattern=verde # só os testes com "verde" no nome
+node --test --test-name-pattern=smoke # smoke: o módulo carrega e classifica um caso fictício
 ```
+O CI roda o smoke e depois todos os testes a cada push na `main` e em todo PR.
 
 ## Armadilhas
 
