@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classificar, camposPendentes, MATRIZ_VALIDADA, AVISO } from '../src/matriz.js';
+import { classificar } from '../src/matriz.js';
 
 /** Caso base: adulto sem nenhum sintoma nem fator de risco. */
 const semSintomas = () => ({
@@ -27,11 +27,13 @@ const dorLeveAtual = () => ({
   irradiacao: 'nao',
 });
 
-
 test('RNF03 todos os caminhos trazem meio de teste, não diagnóstico e proibição de pessoas reais', () => {
   const entradas = [
-    semSintomas(), dorLeveAtual(), { ...dorLeveAtual(), intensidade: 'intensa' },
-    { ...semSintomas(), idade: 17 }, {},
+    semSintomas(),
+    dorLeveAtual(),
+    { ...dorLeveAtual(), intensidade: 'intensa' },
+    { ...semSintomas(), idade: 17 },
+    {},
   ];
   for (const entrada of entradas) {
     const r = classificar(entrada);

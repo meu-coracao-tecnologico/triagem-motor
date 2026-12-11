@@ -10,8 +10,11 @@ Motor da Matriz de Decisão v1 em JavaScript puro, versão original (plano B). S
 node --test                          # todos (npm test)
 node --test --test-name-pattern=verde # só os testes com "verde" no nome
 node --test --test-name-pattern=smoke # smoke: o módulo carrega e classifica um caso fictício
+npm run format                        # formata com Prettier (aspas simples, 100 colunas; .md fica de fora)
+npm run format:check                  # só confere a formatação
+npm run lint                          # oxlint; aviso também reprova
 ```
-O CI roda o smoke e depois todos os testes a cada push na `main` e em todo PR.
+Prettier e oxlint rodam por `npx` com versão fixa, sem entrar como dependência. O CI confere formatação e lint, roda o smoke e depois todos os testes a cada push na `main` e em todo PR.
 
 ## Armadilhas
 

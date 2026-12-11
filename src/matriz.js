@@ -30,9 +30,12 @@ export const NIVEIS = Object.freeze({
 });
 
 export const ORIENTACOES = Object.freeze({
-  vermelho: 'Procure atendimento de emergência imediatamente. Em situação de emergência, acione o SAMU pelo 192.',
-  amarelo: 'Procure avaliação de um profissional de saúde. Não adie o atendimento se os sintomas piorarem.',
-  verde: 'Mantenha hábitos saudáveis e acompanhamento periódico de saúde. Este resultado não significa ausência de doença.',
+  vermelho:
+    'Procure atendimento de emergência imediatamente. Em situação de emergência, acione o SAMU pelo 192.',
+  amarelo:
+    'Procure avaliação de um profissional de saúde. Não adie o atendimento se os sintomas piorarem.',
+  verde:
+    'Mantenha hábitos saudáveis e acompanhamento periódico de saúde. Este resultado não significa ausência de doença.',
 });
 
 const SIM = 'sim';

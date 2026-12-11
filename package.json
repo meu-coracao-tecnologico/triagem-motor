@@ -5,7 +5,10 @@
   "type": "module",
   "main": "src/matriz.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "format": "npx --yes prettier@3.10.2 --write .",
+    "format:check": "npx --yes prettier@3.10.2 --check .",
+    "lint": "npx --yes oxlint@1.97.0 --deny-warnings"
   },
   "license": "UNLICENSED",
   "private": true
