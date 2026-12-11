@@ -27,11 +27,13 @@ const dorLeveAtual = () => ({
   irradiacao: 'nao',
 });
 
-
 test('RNF03 todos os caminhos trazem meio de teste, não diagnóstico e proibição de pessoas reais', () => {
   const entradas = [
-    semSintomas(), dorLeveAtual(), { ...dorLeveAtual(), intensidade: 'intensa' },
-    { ...semSintomas(), idade: 17 }, {},
+    semSintomas(),
+    dorLeveAtual(),
+    { ...dorLeveAtual(), intensidade: 'intensa' },
+    { ...semSintomas(), idade: 17 },
+    {},
   ];
   for (const entrada of entradas) {
     const r = classificar(entrada);

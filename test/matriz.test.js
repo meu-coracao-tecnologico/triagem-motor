@@ -66,11 +66,17 @@ test('CT08 amarelo: dor atual sem critérios de vermelho', () => {
 });
 
 test('CT06 vermelho: dor intensa conta mesmo sem dor atual (tabela 3.4)', () => {
-  assert.equal(classificar({ ...dorLeveAtual(), dorAtual: 'nao', intensidade: 'intensa' }).nivel, 'vermelho');
+  assert.equal(
+    classificar({ ...dorLeveAtual(), dorAtual: 'nao', intensidade: 'intensa' }).nivel,
+    'vermelho',
+  );
 });
 
 test('CT07 vermelho: dor por 15 min ou mais conta mesmo sem dor atual (tabela 3.4)', () => {
-  assert.equal(classificar({ ...dorLeveAtual(), dorAtual: 'nao', tempoDor: '15oumais' }).nivel, 'vermelho');
+  assert.equal(
+    classificar({ ...dorLeveAtual(), dorAtual: 'nao', tempoDor: '15oumais' }).nivel,
+    'vermelho',
+  );
 });
 
 for (const campo of ['faltaDeAr', 'suorFrio', 'desmaio']) {
@@ -125,7 +131,11 @@ test('CT16 verde: hipertensão e diabetes sozinhas não mudam o nível', () => {
 // --- Avisos e privacidade ---------------------------------------------------
 
 test('todo resultado traz o aviso de não diagnóstico', () => {
-  for (const r of [classificar(semSintomas()), classificar(dorLeveAtual()), classificar({ ...semSintomas(), idade: 10 })]) {
+  for (const r of [
+    classificar(semSintomas()),
+    classificar(dorLeveAtual()),
+    classificar({ ...semSintomas(), idade: 10 }),
+  ]) {
     assert.ok(r.avisos.includes(AVISO));
   }
 });
@@ -147,8 +157,15 @@ test('camposPendentes lista idade e sexo ausentes', () => {
 });
 
 test('CT17 todas as respostas não sei onde a opção existe', () => {
-  const r = classificar({ ...dorLeveAtual(), tempoDor: 'naosabe', intensidade: 'naosabe',
-    inicioRepentino: 'naosabe', desmaio: 'naosabe', hipertensao: 'naosabe', diabetes: 'naosabe' });
+  const r = classificar({
+    ...dorLeveAtual(),
+    tempoDor: 'naosabe',
+    intensidade: 'naosabe',
+    inicioRepentino: 'naosabe',
+    desmaio: 'naosabe',
+    hipertensao: 'naosabe',
+    diabetes: 'naosabe',
+  });
   assert.equal(r.nivel, 'amarelo');
   assert.deepEqual(r.pendentes, []);
 });
@@ -182,7 +199,12 @@ test('leitura literal: início repentino e irradiação são coletados sem mudar
     const esperado = classificar(base);
     for (const inicioRepentino of ['sim', 'nao', 'naosabe']) {
       for (const irradiacao of ['sim', 'nao']) {
-        const obtido = classificar({ ...base, inicioRepentino, irradiacao, localIrradiacao: 'braço fictício' });
+        const obtido = classificar({
+          ...base,
+          inicioRepentino,
+          irradiacao,
+          localIrradiacao: 'braço fictício',
+        });
         assert.deepEqual(obtido, esperado);
       }
     }
@@ -191,8 +213,11 @@ test('leitura literal: início repentino e irradiação são coletados sem mudar
 
 test('leitura literal: combinação sem definição não cria um critério vermelho', () => {
   const r = classificar({
-    ...dorLeveAtual(), dorAtual: 'nao',
-    faltaDeAr: 'sim', suorFrio: 'sim', desmaio: 'sim',
+    ...dorLeveAtual(),
+    dorAtual: 'nao',
+    faltaDeAr: 'sim',
+    suorFrio: 'sim',
+    desmaio: 'sim',
   });
   assert.equal(r.nivel, 'amarelo');
   assert.deepEqual(r.criterios, ['episódio recente de dor no peito que já cessou']);
@@ -200,6 +225,9 @@ test('leitura literal: combinação sem definição não cria um critério verme
 
 for (const campo of ['faltaDeAr', 'suorFrio', 'desmaio']) {
   test(`leitura literal: ${campo} com dor encerrada não satisfaz associação com dor atual`, () => {
-    assert.equal(classificar({ ...dorLeveAtual(), dorAtual: 'nao', [campo]: 'sim' }).nivel, 'amarelo');
+    assert.equal(
+      classificar({ ...dorLeveAtual(), dorAtual: 'nao', [campo]: 'sim' }).nivel,
+      'amarelo',
+    );
   });
 }
