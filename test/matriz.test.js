@@ -145,3 +145,31 @@ test('classificar não altera o objeto de respostas', () => {
 test('camposPendentes lista idade e sexo ausentes', () => {
   assert.deepEqual(camposPendentes({}).slice(0, 2), ['idade', 'sexo']);
 });
+
+test('leitura literal: início repentino e irradiação são coletados sem mudar o nível', () => {
+  for (const dorAtual of ['sim', 'nao']) {
+    const base = { ...dorLeveAtual(), dorAtual };
+    const esperado = classificar(base);
+    for (const inicioRepentino of ['sim', 'nao', 'naosabe']) {
+      for (const irradiacao of ['sim', 'nao']) {
+        const obtido = classificar({ ...base, inicioRepentino, irradiacao, localIrradiacao: 'braço fictício' });
+        assert.deepEqual(obtido, esperado);
+      }
+    }
+  }
+});
+
+test('leitura literal: combinação sem definição não cria um critério vermelho', () => {
+  const r = classificar({
+    ...dorLeveAtual(), dorAtual: 'nao',
+    faltaDeAr: 'sim', suorFrio: 'sim', desmaio: 'sim',
+  });
+  assert.equal(r.nivel, 'amarelo');
+  assert.deepEqual(r.criterios, ['episódio recente de dor no peito que já cessou']);
+});
+
+for (const campo of ['faltaDeAr', 'suorFrio', 'desmaio']) {
+  test(`leitura literal: ${campo} com dor encerrada não satisfaz associação com dor atual`, () => {
+    assert.equal(classificar({ ...dorLeveAtual(), dorAtual: 'nao', [campo]: 'sim' }).nivel, 'amarelo');
+  });
+}
