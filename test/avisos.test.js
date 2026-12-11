@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classificar, camposPendentes, MATRIZ_VALIDADA, AVISO } from '../src/matriz.js';
+import { classificar } from '../src/matriz.js';
 
 /** Caso base: adulto sem nenhum sintoma nem fator de risco. */
 const semSintomas = () => ({
