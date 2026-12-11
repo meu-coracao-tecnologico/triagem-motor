@@ -8,6 +8,8 @@ Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 - [x] T004 Avisos do RNF03 ("apenas meio de teste") em todo resultado (#5)
 - [x] T005 Teste de que o motor não usa storage, rede nem `console` com respostas (#6)
 - [x] T006 A1 aplicada: sintoma isolado sem dor no peito vira amarelo, aqui e no `triagem-api` (#2)
-- [ ] T007 Tag e release `v1.0.0` (#4)
+- [x] T007 Tag e release `v1.0.0` (#4)
 
 Dependências: T002 a T006 antes de T007. T004 muda o texto dos avisos: replicar no `triagem-api`.
+
+Entrega publicada: [v1.0.0](https://github.com/meu-coracao-tecnologico/triagem-motor/releases/tag/v1.0.0), commit `3409ce066e64e67d1cc25956f8380963520bdc57`, em 10/12/2026 (Manaus). A tag fixa o código verificado; este registro foi acrescentado após a publicação.
