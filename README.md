@@ -4,13 +4,15 @@ Motor de classificação da **Matriz de Decisão Clínica v1** do projeto *Meu C
 
 > **Proposta acadêmica, sem validação clínica.** Os critérios da v1 foram montados pela equipe com base em informações públicas do Ministério da Saúde e não passaram por validação de profissional de saúde (a etapa de aprovação pela Enfermagem foi retirada do projeto em 09/12/2026). Todo resultado é experimental, não é diagnóstico e não substitui avaliação médica.
 
+Este repositório é o motor da **versão original, só no navegador (plano B)**. A Matriz v1 serve apenas como meio de teste da equipe, com respostas fictícias, e não deve ser usada com pessoas reais. A versão com back-end é mantida em `triagem-api` e `triagem-front-api`.
+
 ## Por que este repositório não é um servidor
 
 O escopo exige processamento apenas no navegador, sem banco de dados e sem integrações externas (LGPD). Por isso o "back" do projeto é um módulo JavaScript puro: recebe as respostas do formulário, devolve o nível de alerta e não guarda nada. Não faz requisições de rede.
 
 ## Uso no front
 
-> **Fonte de verdade: PDF da Fase 2.** O fluxograma (seções 2.2 e 2.3) diz que, sem critérios clínicos validados, o sistema não emite nível clínico automático. Enquanto `MATRIZ_VALIDADA` for `false`, o front mantém os cenários demonstrativos escolhidos manualmente e não mostra o retorno de `classificar` como resultado da triagem. O motor fica pronto e testado para uma versão posterior (Fase 2, seção 1.4).
+> **Fonte de verdade: PDF da Fase 2.** O fluxograma (seções 2.2 e 2.3) diz que, sem critérios clínicos validados, o sistema não emite nível clínico automático. Enquanto `MATRIZ_VALIDADA` for `false`, o front mantém os cenários demonstrativos escolhidos manualmente e não mostra o retorno de `classificar` como resultado da triagem. A função `classificar` é usada somente em testes da equipe com respostas fictícias (Fase 2, seção 1.4).
 
 Copie `src/matriz.js` para o front (por exemplo `js/motor/matriz.js`) e importe como módulo:
 
