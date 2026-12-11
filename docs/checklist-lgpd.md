@@ -8,6 +8,6 @@ Apenas respostas fictícias. Verificação de `classificar` em `test/privacidade
 - [x] Objeto de entrada comparado antes/depois e aceito congelado.
 - [x] Caminhos verde, amarelo, vermelho, menor de idade e formulário vazio cobertos.
 
-Execução isolada sobre a main: `node --test` — 28 testes aprovados, incluindo smoke, em 10/12/2026. Descritores globais restaurados em `finally`.
+Execução com a main conciliada após os PRs #8, #9 e #10: `npm test` — 57 testes aprovados, incluindo smoke, em 10/12/2026. Descritores globais restaurados em `finally`.
 
 Este checklist verifica somente o motor; não atesta a hospedagem.

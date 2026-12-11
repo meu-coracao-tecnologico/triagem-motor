@@ -3,7 +3,9 @@
  * Projeto "Meu Coração é Tecnológico" (FAMETRO)
  *
  * ATENÇÃO: a Matriz v1 é uma proposta acadêmica e NÃO tem validação de
- * profissional de saúde (aprovação pela Enfermagem retirada do escopo). O resultado é experimental, não é diagnóstico e
+ * profissional de saúde (aprovação pela Enfermagem retirada do escopo).
+ * Serve apenas como meio de teste da equipe, com respostas fictícias.
+ * Não deve ser usada com pessoas reais. O resultado não é diagnóstico e
  * não substitui avaliação médica. Em emergência, ligue 192 (SAMU).
  *
  * Este módulo é JavaScript puro (ES module). Roda no navegador, não faz
@@ -19,7 +21,7 @@ export const AVISO =
   'Em caso de emergência, ligue 192 (SAMU).';
 
 export const AVISO_NAO_VALIDADA =
-  'Classificação experimental: os critérios da Matriz de Decisão v1 são uma proposta acadêmica, sem validação de profissional de saúde.';
+  'Classificação experimental: os critérios da Matriz de Decisão v1 são uma proposta acadêmica, sem validação de profissional de saúde. A matriz serve apenas como meio de teste da equipe, com respostas fictícias. Não deve ser usada com pessoas reais.';
 
 export const NIVEIS = Object.freeze({
   VERMELHO: 'vermelho',
